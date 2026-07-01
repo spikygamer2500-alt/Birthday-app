@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Fatima | A Magical Birthday World</title>
+    <style>
+        /* --- Premium UI Architecture & Design Tokens --- */
+        :root {
+            --pink-pastel: #ffb3c6;
+            --purple-pastel: #e1b1ff;
+            --gold-glow: #ffe494;
+            --blue-pastel: #b3e5fc;
+            --white-pure: #ffffff;
+            --dark-bg: #090514;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--dark-bg);
+            color: var(--white-pure);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Background Canvas Managers --- */
+        #global-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- Premium Common Styles --- */
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            padding: 35px;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .btn-premium {
+            background: linear-gradient(45deg, var(--pink-pastel), var(--purple-pastel));
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-bg);
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 14px 32px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 179, 198, 0.3);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(255, 179, 198, 0.5), 0 0 15px var(--gold-glow);
+            filter: brightness(1.05);
+        }
+
+        .btn-premium:active {
+            transform: translateY(-1px);
+        }
+
+        /* --- Section Configurations --- */
+        .page-container {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* --- Page 1: Welcome Screen Layout --- */
+        #welcome-page {
+            background: radial-gradient(circle at 50% 50%, #160c2d 0%, var(--dark-bg) 100%);
+            animation: bgPulse 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgPulse {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .welcome-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(to right, var(--white-pure), var(--pink-pastel), var(--gold-glow), var(--blue-pastel));
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 6s linear infinite;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .typewriter-box {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #e0d8f0;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+            min-height: 70px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        /* --- Audio Suite Controllers --- */
+        .audio-dashboard {
+            margin: 20px 0 40px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.04);
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .audio-control-btn {
+            background: transparent;
+            border: none;
+            color: var(--pink-pastel);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .audio-control-btn:hover {
+            transform: scale(1.15);
+            color: var(--gold-glow);
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            width: 100px;
+            height: 5px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--pink-pastel);
+            cursor: pointer;
+            box-shadow: 0 0 8px var(--pink-pastel);
+        }
+
+        /* --- Page 2: The Surprise Room Grid System --- */
+        #surprise-room-page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .room-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .room-header h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--pink-pastel), var(--purple-pastel));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        .grid-node-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 20px;
+            color: var(--white-pure);
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .grid-node-btn span:first-child {
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-node-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--pink-pastel);
+            box-shadow: 0 10px 25px rgba(255, 117, 160, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .grid-node-btn:hover span:first-child {
+            transform: scale(1.25) rotate(5deg);
+        }
+
+        /* --- Interactive Component Modules (Popups & Modals) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(5, 2, 12, 0.85);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-body {
+            width: 90%;
+            max-width: 550px;
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-body {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: transparent; border: none;
+            color: rgba(255,255,255,0.5); font-size: 1.5rem;
+            cursor: pointer; transition: color 0.2s;
+        }
+        .modal-close-btn:hover { color: var(--pink-pastel); }
+
+        /* Carousel Layout Mechanics */
+        .carousel-viewport {
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-card {
+            position: absolute;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.4s ease-in-out;
+            width: 100%;
+            pointer-events: none;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .carousel-card.active {
+            position: relative;
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .carousel-nav-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white; width: 45px; height: 45px;
+            border-radius: 50%; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .carousel-nav-btn:hover {
+            background: var(--pink-pastel); color: var(--dark-bg);
+        }
+
+        /* --- Unique Feature Containers --- */
+        .bloom-box, .hug-box, .star-box, .dua-box, .letter-box, .compliment-box {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .flower-svg-panel {
+            width: 120px; height: 120px; margin: 0 auto 20px auto;
+        }
+        
+        .stem { fill: none; stroke: #81c784; stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; }
+        .petal { fill: var(--pink-pastel); transform: scale(0); transform-origin: center; transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .center-bud { fill: var(--gold-glow); transform: scale(0); transform-origin: center; transition: transform 1s 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        
+        .bloomed .stem { animation: drawStem 1.5s forwards ease-out; }
+        .bloomed .petal { transform: scale(1); }
+        .bloomed .center-bud { transform: scale(1); }
+
+        @keyframes drawStem { to { stroke-dashoffset: 0; } }
+
+        .letter-envelope {
+            width: 100px; height: 70px; background: #e0e0e0; margin: 20px auto;
+            position: relative; border-radius: 4px; cursor: pointer;
+            transition: transform 0.3s; transform-style: preserve-3d;
+        }
+        .letter-envelope::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 50px solid transparent; border-right: 50px solid transparent;
+            border-top: 40px solid #bdbdbd; transform-origin: top; transition: transform 0.4s;
+            z-index: 5;
+        }
+        .letter-envelope.opened::before { transform: rotateX(180deg); }
+        .letter-paper {
+            position: absolute; top: 5px; left: 5px; width: 90px; height: 60px;
+            background: white; color: #333; font-size: 0.6rem; padding: 5px;
+            transition: all 0.5s ease; z-index: 2; transform: translateY(0);
+        }
+        .letter-envelope.opened .letter-paper { transform: translateY(-40px) scale(1.4); z-index: 10; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        /* --- Games Framework Design --- */
+        .games-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; width: 100%; margin-top: 60px;
+        }
+
+        .game-panel-container {
+            background: rgba(15, 8, 30, 0.6);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px; padding: 25px;
+        }
+
+        .game-header-stats {
+            display: flex; justify-content: space-between; margin-bottom: 15px;
+            font-size: 0.95rem; color: var(--purple-pastel); font-weight: 600;
+        }
+
+        /* Game 1: Memory Grid Setup */
+        .memory-board-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            perspective: 1000px; margin: 0 auto; max-width: 320px;
+        }
+        .memory-tile {
+            aspect-ratio: 1; background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 12px; cursor: pointer; position: relative;
+            transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .memory-tile.flipped { transform: rotateY(180deg); }
+        .tile-face {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; border-radius: 12px;
+        }
+        .tile-front { background: linear-gradient(135deg, rgba(30,15,50,0.5), rgba(10,5,20,0.5)); }
+        .tile-back { background: var(--glass-bg); transform: rotateY(180deg); border: 2px solid var(--pink-pastel); }
+
+        /* Game 2: Catch the Heart Canvas Frame */
+        .catch-game-frame {
+            width: 100%; height: 280px; background: #070310; border-radius: 16px;
+            position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05);
+        }
+        #catch-canvas { width: 100%; height: 100%; display: block; }
+        .game-menu-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(10,5,20,0.85); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 15px; z-index: 20;
+        }
+
+        /* --- Page 3: Final Surprises --- */
+        .cake-system-panel {
+            position: relative; width: 300px; height: 300px; margin: 40px auto;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+        }
+        .cake-tier {
+            border-radius: 16px 16px 4px 4px; position: relative;
+            box-shadow: inset 0 8px 10px rgba(255,255,255,0.2), 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .tier-base { width: 240px; height: 70px; background: #5d4037; border-bottom: 8px solid #4e342e; } /* Chocolate Layer */
+        .tier-mid { width: 180px; height: 60px; background: #ff80ab; border-bottom: 6px solid #f50057; z-index: 2; } /* Strawberry Layer */
+        .tier-top { width: 120px; height: 50px; background: #fff9c4; border-bottom: 5px solid #fff59d; z-index: 3; } /* Vanilla Cream Layer */
+        
+        .frosting-drip {
+            position: absolute; top: 0; left: 10%; width: 16px; height: 20px;
+            background: #fff; border-radius: 0 0 8px 8px;
+        }
+        .frosting-drip:nth-child(2) { left: 35%; height: 26px; background: #ff80ab; }
+        .frosting-drip:nth-child(3) { left: 60%; height: 18px; }
+        .frosting-drip:nth-child(4) { left: 80%; height: 24px; background: #ff80ab; }
+
+        .cake-candle {
+            width: 8px; height: 35px; background: linear-gradient(to top, #b3e5fc, #0288d1);
+            position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); border-radius: 2px;
+        }
+        .candle-flame {
+            width: 12px; height: 22px; background: radial-gradient(circle at 50% 100%, #ffeb3b, #ff5722);
+            border-radius: 50% 50% 20% 20%; position: absolute; bottom: 105%; left: 50%;
+            transform: translateX(-50%); animation: physicalFlame 0.15s infinite alternate ease-in-out;
+            box-shadow: 0 0 15px #ff9800, 0 0 30px #ff5722;
+            transform-origin: center bottom;
+            transition: opacity 1s ease-out;
+        }
+        @keyframes physicalFlame {
+            0% { transform: translateX(-50%) scale(0.95) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.05) rotate(2deg); }
+        }
+        .cake-plate {
+            width: 280px; height: 12px; background: rgba(255,255,255,0.15);
+            border-radius: 50%; margin-top: -2px; border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .countdown-overlay-text {
+            font-size: 5rem; font-weight: 900; color: var(--gold-glow);
+            text-shadow: 0 0 30px rgba(255, 228, 148, 0.6);
+            margin: 20px 0; min-height: 100px;
+        }
+
+        .final-blessings-card {
+            max-width: 750px; text-align: center; margin-top: 30px; opacity: 0; transform: translateY(30px);
+            transition: all 1.5s ease-out;
+        }
+        .final-blessings-card.visible { opacity: 1; transform: translateY(0); }
+        .final-blessings-card p { font-size: 1.2rem; line-height: 1.9; color: #eae4f5; margin-bottom: 20px; }
+
+        /* Footer Notes */
+        .credit-footer-label {
+            margin-top: 50px; font-size: 0.9rem; color: rgba(255,255,255,0.3); letter-spacing: 2px;
+        }
+
+        /* --- Media Queries and Responsiveness --- */
+        @media (max-width: 768px) {
+            .welcome-title { font-size: 2.3rem; }
+            .typewriter-box { font-size: 1.1rem; }
+            .interactive-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .grid-node-btn { padding: 15px; font-size: 0.95rem; }
+            .games-grid-layout { grid-template-columns: 1fr; }
+            .modal-body { width: 95%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Infinite Background Matrix System Layer -->
+    <canvas id="global-canvas"></canvas>
+
+    <!-- ============================================ -->
+    <!-- PAGE 1: WELCOME SCREEN MODULE                -->
+    <!-- ============================================ -->
+    <div id="page-1" class="page-container">
+        <div class="glass-card" style="max-width: 700px; width: 100%; text-align: center;">
+            <h1 class="welcome-title">🎉 Happy Birthday Fatima 🎂</h1>
+            
+            <div class="typewriter-box" id="welcome-typewriter"></div>
+
+            <!-- Built-In Audio Dashboard Panel Controls -->
+            <div class="audio-dashboard">
+                <button class="audio-control-btn" id="audio-toggle-btn" onclick="AudioSuite.toggle()">▶ Play Music</button>
+                <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.4" oninput="AudioSuite.setVolume(this.value)">
+            </div>
+
+            <button class="btn-premium" onclick="AppEngine.switchPage(2)">
+                🎁 Open Your Surprise
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 2: THE SURPRISE ROOM OVERVIEW MODULE    -->
+    <!-- ============================================ -->
+    <div id="page-2" class="page-container hidden">
+        <div class="room-header">
+           <h2>A Little Birthday World Made Especially for Fatima ❤️</h2>
+            <p style="color: var(--purple-pastel);">Click each item below to experience the magic step-by-step</p>
+        </div>
+
+        <!-- 18 Unique High-Fidelity Function Buttons Grid Framework -->
+        <div class="interactive-grid">
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('messages')"><span>💌</span><span>Heartfelt Messages</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('wishes')"><span>🌸</span><span>Birthday Wishes</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('hug')"><span>🤗</span><span>Virtual Hug</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('flowers')"><span>🌹</span><span>Send Flowers</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('balloon-pop')"><span>🎈</span><span>Balloon Pop</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('heart-rain')"><span>💖</span><span>Heart Rain</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('sweet-drop')"><span>🍫</span><span>Sweet Surprise</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('wish-star')"><span>⭐</span><span>Make a Wish</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('sparkles')"><span>✨</span><span>Magic Sparkles</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('dua')"><span>🌙</span><span>Birthday Dua</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('confetti')"><span>🎊</span><span>Confetti Blast</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('gift')"><span>🎁</span><span>Open Gift</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('secret-letter')"><span>💎</span><span>Secret Message</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('compliments')"><span>😊</span><span>Cute Compliments</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.toggleAmbientMusic()"><span>🎵</span><span>Music ON/OFF</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('rainbow')"><span>🌈</span><span>Rainbow Effect</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('stars-toggle')"><span>🌟</span><span>Twinkling Stars</span></button>
+            <button class="grid-node-btn" onclick="RoomInteractions.trigger('heart-counter')"><span>❤️</span><span>Heart Counter (<span id="local-heart-count">0</span>)</span></button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- PREMIUM MINI-GAMES INTEGRATED CONTAINER SECTION -->
+        <!-- ============================================ -->
+        <div class="games-grid-layout">
+            
+            <!-- Game Module 1: Memory Matching Arena -->
+            <div class="game-panel-container">
+                <h3 style="margin-bottom: 5px; color: var(--pink-pastel);">Game 1: Memory Matching Game 🧩</h3>
+                <div class="game-header-stats">
+                    <div>Moves: <span id="mem-moves">0</span></div>
+                    <div>Score: <span id="mem-score">0</span>/4</div>
+                    <div>Time: <span id="mem-timer">0</span>s</div>
+                </div>
+                <div class="memory-board-grid" id="memory-game-board"></div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn-premium" style="padding: 8px 20px; font-size:0.85rem;" onclick="MemoryGame.init()">Restart Game</button>
+                </div>
+            </div>
+
+            <!-- Game Module 2: Catch The Falling Love Hearts Box -->
+            <div class="game-panel-container">
+                <h3 style="margin-bottom: 5px; color: var(--blue-pastel);">Game 2: Catch The Heart 🧺</h3>
+                <div class="game-header-stats">
+                    <div>Score: <span id="catch-score">0</span></div>
+                    <div>Level: <span id="catch-level">1</span></div>
+                    <div>Timer: <span id="catch-timer">30</span>s</div>
+                </div>
+                <div class="catch-game-frame" id="catch-game-boundary">
+                    <canvas id="catch-canvas"></canvas>
+                    <div class="game-menu-overlay" id="catch-menu">
+                        <p style="font-size:0.9rem; text-align:center; padding:0 10px;">Move your basket with Mouse movements or Touch drag across the screen to secure falling hearts!</p>
+                        <button class="btn-premium" style="padding: 8px 20px; font-size:0.85rem;" onclick="CatchGame.start()">Start Game</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Master Progression Trigger to Layer 3 Finalization Sequence -->
+        <div style="margin-top: 60px; text-align: center; width: 100%;">
+            <button class="btn-premium" style="font-size: 1.4rem; padding: 20px 50px; box-shadow: 0 0 30px var(--pink-pastel);" onclick="AppEngine.switchPage(3)">
+                🎂 FINAL SURPRISE 🎂
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 3: THE CINEMATIC FINAL SURPRISE MODULE  -->
+    <!-- ============================================ -->
+    <div id="page-3" class="page-container hidden">
+        <div class="cake-system-panel">
+            <!-- 3D Layer Frosted Celebration Pastry Frame -->
+            <div class="cake-candle">
+                <div class="candle-flame" id="master-cake-flame"></div>
+            </div>
+            <div class="cake-tier tier-top">
+                <div class="frosting-drip"></div><div class="frosting-drip"></div>
+            </div>
+            <div class="cake-tier tier-mid">
+                <div class="frosting-drip"></div><div class="frosting-drip"></div>
+            </div>
+            <div class="cake-tier tier-base">
+                <div class="frosting-drip"></div><div class="frosting-drip"></div>
+            </div>
+            <div class="cake-plate"></div>
+        </div>
+
+        <div class="countdown-overlay-text" id="blow-countdown-view"></div>
+
+        <button class="btn-premium" id="candle-blow-trigger-btn" onclick="FinalCelebration.startBlowSequence()">
+            🕯️ Blow Out the Candles
+        </button>
+
+        <!-- Final Epilogue Blessings Container Frame Card -->
+        <div class="glass-card final-blessings-card" id="final-blessing-card-frame">
+            <h2 style="font-size: 2.3rem; color: var(--gold-glow); margin-bottom: 25px;">Happy Birthday Fatima 🎂❤️</h2>
+            <p id="blessing-para-1"></p>
+            <h3 style="color: var(--pink-pastel); margin-top: 30px;" id="blessing-para-2"></h3>
+            <div class="credit-footer-label">✨ Thank You For Visiting This Little Birthday World ✨</div>
+        </div>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- INTERACTIVE FLOATING POPUPS MODAL SYSTEM UI -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="global-room-modal">
+        <div class="glass-card modal-body">
+            <button class="modal-close-btn" onclick="RoomInteractions.closeModal()">✕</button>
+            <div id="modal-content-target"></div>
+        </div>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- COMPREHENSIVE JAVASCRIPT APPLICATION LOGIC  -->
+    <!-- ============================================ -->
+    <script>
+        /* --- Data Architecture Repository --- */
+        const StructuralData = {
+            messages: [
+                "Fatima, sharing life's journey as family is a beautiful blessing. You bring a gentle strength and sincere light into our family ecosystem. ✨",
+                "Your presence is a reminder of how simple grace, profound consistency, and authentic kindness can inspire everyone around you. 🌸",
+                "May you continue to grow with profound peace, unshakeable resilience, and dynamic clarity through every path you walk. 🌿",
+                "Never forget that your individuality is highly valued, and the sincere warmth you share with the world leaves a permanent impact. 💎",
+                "On this meaningful milestone, remember to look back with gratitude and move forward with absolute confidence. Happy Birthday, Fatima! 💝"
+            ],
+            wishes: [
+                "1. May this year unfold clean structural pathways to your highest targets. 🌟",
+                "2. Wishing you boundless intellectual and spiritual elevation. 🌸",
+                "3. May your daily environment be completely anchored in calm and joy. ✨",
+                "4. Wishing you optimal vitality and physical health through all seasons. 🌿",
+                "5. May internal clarity protect your heart from every ambient worry. 🛡️",
+                "6. Wishing you endless authentic smiles that reflect genuine content. 😊",
+                "7. May every single effort you execute achieve maximum output. 📈",
+                "8. May you be surrounded by high-vibrational, authentic companionships. 🗺️",
+                "9. Wishing you beautiful, quiet, peaceful evenings of introspection. 🌙",
+                "10. May your professional and personal decisions yield prosperity. 💎",
+                "11. May your home remain a warm sanctuary of absolute security. 🏠",
+                "12. Wishing you a continuous flow of creative inspiration. 🎨",
+                "13. May all hidden hurdles seamlessly convert into great triumphs. 🏔️",
+                "14. May your wisdom expand beautifully with every passing morning. 📜",
+                "15. Wishing you sweet memories that populate your thoughts forever. 🍬",
+                "16. May your core faith grow deeper and more stable every day. 🕊️",
+                "17. Wishing you refreshing journeys to gorgeous natural landscapes. 🏞️",
+                "18. May your soul remain completely untouched by heavy negativity. 🌌",
+                "19. May every halal aspiration in your mind build into physical reality. 🏗️",
+                "20. Wishing you a glorious lifecycle overflowed with mercy and endless light. 🕯️"
+            ],
+            compliments: [
+                "Your capability to bring absolute elegance into everyday conversations is beautiful.",
+                "You hold an unmatched sense of pure, grounded wisdom.",
+                "Your intellect and gentle approach to dynamic life problems are deeply admirable.",
+                "You possess a stunning capacity for sincere empathy and authentic human understanding.",
+                "The quiet resilience you operate with is highly professional and inspiring."
+            ]
+        };
+
+        /* --- Built-In High Fidelity Musical Synthesizer Audio Engine Suite --- */
+        const AudioSuite = (() => {
+            let ctx = null, mainGain = null, sequenceTimer = null;
+            let playing = false, currentTempo = 110;
+
+            // Soft melodic high-octave lullaby note matrix matching magical pastel theme
+            const melodyTrack = [
+                {note: "E5", dur: 0.5}, {note: "E5", dur: 0.5}, {note: "F5", dur: 0.5}, {note: "G5", dur: 0.5},
+                {note: "G5", dur: 0.5}, {note: "F5", dur: 0.5}, {note: "E5", dur: 0.5}, {note: "D5", dur: 0.5},
+                {note: "C5", dur: 0.5}, {note: "C5", dur: 0.5}, {note: "D5", dur: 0.5}, {note: "E5", dur: 0.5},
+                {note: "E5", dur: 0.75}, {note: "D5", dur: 0.25}, {note: "D5", dur: 1.0},
+                {note: "E5", dur: 0.5}, {note: "E5", dur: 0.5}, {note: "F5", dur: 0.5}, {note: "G5", dur: 0.5},
+                {note: "G5", dur: 0.5}, {note: "F5", dur: 0.5}, {note: "E5", dur: 0.5}, {note: "D5", dur: 0.5},
+                {note: "C5", dur: 0.5}, {note: "C5", dur: 0.5}, {note: "D5", dur: 0.5}, {note: "E5", dur: 0.5},
+                {note: "D5", dur: 0.75}, {note: "C5", dur: 0.25}, {note: "C5", dur: 1.0}
+            ];
+
+            const frequencies = {
+                C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+            };
+
+            function initContext() {
+                if (!ctx) {
+                    ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    mainGain = ctx.createGain();
+                    mainGain.gain.setValueAtTime(0.4, ctx.currentTime);
+                    mainGain.connect(ctx.destination);
+                }
+            }
+
+            function playNote(freq, start, duration) {
+                if(!ctx) return;
+                let osc = ctx.createOscillator();
+                let gainNode = ctx.createGain();
+                
+                // Pure sine-wave mixed with triangle wave elements for music-box bell effect
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, start);
+                
+                gainNode.gain.setValueAtTime(0, start);
+                gainNode.gain.linearRampToValueAtTime(0.25, start + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, start + duration - 0.02);
+                
+                osc.connect(gainNode);
+                gainNode.connect(mainGain);
+                osc.start(start);
+                osc.stop(start + duration);
+            }
+
+            function playMelodyLoop(index) {
+                if (!playing) return;
+                if (index >= melodyTrack.length) index = 0;
+
+                let item = melodyTrack[index];
+                let duration = item.dur * (60 / currentTempo) * 2;
+                let freq = frequencies[item.note];
+
+                if(freq) {
+                    playNote(freq, ctx.currentTime, duration);
+                }
+
+                sequenceTimer = setTimeout(() => {
+                    playMelodyLoop(index + 1);
+                }, duration * 1000);
+            }
+
+            return {
+                toggle: function() {
+                    initContext();
+                    if(ctx.state === 'suspended') ctx.resume();
+                    
+                    const btn = document.getElementById('audio-toggle-btn');
+                    if (!playing) {
+                        playing = true;
+                        btn.innerText = "⏸ Pause Music";
+                        playMelodyLoop(0);
+                    } else {
+                        playing = false;
+                        btn.innerText = "▶ Play Music";
+                        clearTimeout(sequenceTimer);
+                    }
+                },
+                setVolume: function(val) {
+                    if(mainGain && ctx) {
+                        mainGain.gain.setValueAtTime(val, ctx.currentTime);
+                    }
+                },
+                isPlaying: () => playing,
+                forceStop: () => {
+                    playing = false;
+                    clearTimeout(sequenceTimer);
+                    const btn = document.getElementById('audio-toggle-btn');
+                    if(btn) btn.innerText = "▶ Play Music";
+                },
+                forceStart: () => {
+                    playing = false;
+                    AudioSuite.toggle();
+                },
+                quickChime: () => {
+                    if(!ctx) return;
+                    let now = ctx.currentTime;
+                    playNote(523.25, now, 0.2);
+                    playNote(659.25, now + 0.1, 0.2);
+                    playNote(783.99, now + 0.2, 0.4);
+                }
+            };
+        })();
+
+        /* --- Engine Core: Screen Flow & State Tracking Architecture --- */
+        const AppEngine = (() => {
+            let activePage = 1;
+
+            return {
+                init: function() {
+                    CanvasFXEngine.boot();
+                    this.triggerWelcomeTypewriter();
+                },
+                switchPage: function(pageNum) {
+                    AudioSuite.quickChime();
+                    document.getElementById(`page-${activePage}`).classList.add('hidden');
+                    document.getElementById(`page-${pageNum}`).classList.remove('hidden');
+                    activePage = pageNum;
+                    window.scrollTo(0,0);
+
+                    if(pageNum === 2) {
+                        MemoryGame.init();
+                        CatchGame.init();
+                    }
+                },
+                triggerWelcomeTypewriter: function() {
+                    const box = document.getElementById('welcome-typewriter');
+                    const message = "Today is all about you.\nMay your day be filled with smiles, happiness, blessings, and unforgettable memories.";
+                    let index = 0;
+                    box.innerText = "";
+                    
+                    function run() {
+                        if (index < message.length) {
+                            box.innerText += message.charAt(index);
+                            index++;
+                            setTimeout(run, 45);
+                        }
+                    }
+                    run();
+                }
+            };
+        })();
+
+        /* --- Core Mechanics: Unified Performance Particle Canvas Subsystem --- */
+        const CanvasFXEngine = (() => {
+            let canvas, ctx;
+            let elements = [];
+            let runtimeMode = 'normal'; // normal, heart-rain, candy-drop, sparkles, rainbow, final
+
+            class Particle {
+                constructor(x, y, variant) {
+                    this.x = x; this.y = y; this.variant = variant; // heart, balloon, star, firefly, candy, confetti
+                    this.size = Math.random() * 20 + 12;
+                    this.vx = (Math.random() - 0.5) * 4;
+                    this.vy = variant === 'balloon' ? -(Math.random() * 1.5 + 1) : (Math.random() * 2 + 1);
+                    this.color = `hsl(${Math.random() * 360}, 85%, 80%)`;
+                    this.alpha = 1;
+                    this.rotation = Math.random() * Math.PI;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.05;
+                    this.char = variant === 'heart' ? '💖' : variant === 'candy' ? '🍬' : '✨';
+                    if(variant === 'candy' && Math.random() > 0.5) this.char = '🍫';
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.rotation += this.rotSpeed;
+                    if (this.variant === 'firefly') {
+                        this.vx += Math.sin(Date.now() / 500 + this.x) * 0.1;
+                    }
+                    if(runtimeMode === 'final') {
+                        this.alpha -= 0.005;
+                    }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    if (this.variant === 'star' || this.variant === 'firefly') {
+                        ctx.shadowBlur = 15; ctx.shadowColor = varColor('--gold-glow');
+                        ctx.fillStyle = varColor('--gold-glow');
+                        ctx.font = `${this.size}px Arial`;
+                        ctx.fillText('✨', -this.size/2, this.size/2);
+                    } else if (this.variant === 'balloon') {
+                        ctx.fillStyle = this.color;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, this.size*0.7, this.size, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = '#fff';
+                        ctx.beginPath(); ctx.arc(-this.size*0.2, -this.s
+ctx.fillStyle = '#ff75a0';
+                ctx.beginPath();
+                ctx.roundRect(basketX, canvas.height - 20, basketWidth, 15, 6);
+                ctx.fill();
+
+                // Object Management Iteration Lifecycle
+                for (let i = items.length - 1; i >= 0; i--) {
+                    let it = items[i];
+                    it.y += it.speed;
+
+                    // Draw heart graphics item
+                    ctx.font = "18px Arial";
+                    ctx.fillText('💖', it.x - 9, it.y);
+
+                    // Check boundaries & score conditions
+                    if (it.y >= canvas.height - 25 && it.x > basketX && it.x < basketX + basketWidth) {
+                        score++;
+                        document.getElementById('catch-score').innerText = score;
+                        items.splice(i, 1);
+                        if(score % 5 === 0) { level++; document.getElementById('catch-level').innerText = level; }
+                        continue;
+                    }
+
+                    if (it.y > canvas.height) { items.splice(i, 1); }
+                }
+
+                loopRef = requestAnimationFrame(gameLoop);
+            }
+
+            return {
+                init: function() {
+                    canvas = document.getElementById('catch-canvas');
+                    ctx = canvas.getContext('2d');
+                    canvas.width = canvas.parentElement.clientWidth;
+                    canvas.height = canvas.parentElement.clientHeight;
+
+                    // Input Listener Subscriptions
+                    canvas.addEventListener('mousemove', (e) => {
+                        let rect = canvas.getBoundingClientRect();
+                        basketX = e.clientX - rect.left - basketWidth / 2;
+                    });
+                    canvas.addEventListener('touchmove', (e) => {
+                        let rect = canvas.getBoundingClientRect();
+                        basketX = e.touches[0].clientX - rect.left - basketWidth / 2;
+                    });
+                },
+                start: function() {
+                    document.getElementById('catch-menu').style.display = 'none';
+                    active = true; score = 0; level = 1; timer = 30; items = [];
+                    document.getElementById('catch-score').innerText = '0';
+                    document.getElementById('catch-level').innerText = '1';
+                    document.getElementById('catch-timer').innerText = '30';
+
+                    spawnItem();
+                    gameLoop();
+
+                    clockRef = setInterval(() => {
+                        timer--;
+                        document.getElementById('catch-timer').innerText = timer;
+                        if (timer <= 0) {
+                            clearInterval(clockRef);
+                            active = false;
+                            cancelAnimationFrame(loopRef);
+                            document.getElementById('catch-menu').style.display = 'flex';
+                            document.getElementById('catch-menu').innerHTML = `
+                                <p style="font-weight:700;color:var(--pink-pastel);">Game Finalized!</p>
+                                <p>Final Catch Score: ${score}</p>
+                                <button class="btn-premium" style="padding:6px 16px;" onclick="CatchGame.start()">Retry Arena</button>
+                            `;
+                        }
+                    }, 1000);
+                }
+            };
+        })();
+
+        /* --- Page 3: Master Celebration Sequencing Suite --- */
+        const FinalCelebration = (() => {
+            const extendedBlessings = [
+                "May Allah bless you with endless happiness, peace, good health, success, strong faith, and a life filled with love, laughter, and beautiful memories. May every halal dream you have become a reality. May every step you take bring blessings. May your smile always shine brightly. May your future be full of success. May Allah protect you from every difficulty and surround you with mercy. Ameen."
+            ];
+
+            return {
+                startBlowSequence: function() {
+                    AudioSuite.quickChime();
+                    document.getElementById('candle-blow-trigger-btn').style.display = 'none';
+                    let timerView = document.getElementById('blow-countdown-view');
+                    let count = 3;
+                    timerView.innerText = count;
+
+                    let step = setInterval(() => {
+                        count--;
+                        if (count > 0) {
+                            timerView.innerText = count;
+                        } else {
+                            clearInterval(step);
+                            timerView.innerText = "";
+                            this.extinguishEffects();
+                        }
+                    }, 1000);
+                },
+                extinguishEffects: function() {
+                    // Turn off flame opacity
+                    document.getElementById('master-cake-flame').style.opacity = '0';
+                    CanvasFXEngine.clearAll();
+                    CanvasFXEngine.setMode('final');
+                    
+                    // Switch Audio Context loops to intense runtime rewards
+                    AudioSuite.forceStop();
+                    AudioSuite.quickChime();
+                    
+                    // Indefinite explosive generation sequences
+                    setInterval(() => {
+                        CanvasFXEngine.burst('star', 15);
+                        CanvasFXEngine.burst('balloon', 3);
+                    }, 400);
+
+                    // Show textual content elements slowly
+                    const card = document.getElementById('final-blessing-card-frame');
+                    card.classList.add('visible');
+
+                    // Run paragraph typist execution
+                    let targetPara = document.getElementById('blessing-para-1');
+                    let fullText = extendedBlessings[0];
+                    let idx = 0;
+
+                    function writeBlessing() {
+                        if (idx < fullText.length) {
+                            targetPara.innerText += fullText.charAt(idx);
+                            idx++;
+                            setTimeout(writeBlessing, 35);
+                        } else {
+                            document.getElementById('blessing-para-2').innerText = "Ameen. ✨";
+                        }
+                    }
+                    writeBlessing();
+                }
+            };
+        })();
+
+        /* --- System Lifecycle Bootstrapper --- */
+        window.addEventListener('DOMContentLoaded', () => {
+            AppEngine.init();
+        });
+    </script>
+</body>
+</html>
